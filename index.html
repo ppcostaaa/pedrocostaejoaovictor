@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEX TECH | K-600 Magnetic Keyboard — Cyber eSports Hardware</title>
+
+    <meta name="description"
+        content="NEX TECH K-600 Magnetic Keyboard. Atuação Hall Effect ajustável, layout ABNT2 nativo e viabilidade financeira industrial auditada.">
+    <meta name="theme-color" content="#030508">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ice: {
+                            50: '#F4F8FC',
+                            100: '#E6EFF7',
+                            200: '#C8DCED',
+                            300: '#95BEDF',
+                            400: '#00F0FF', /* Cyan Neon Accent */
+                            500: '#38BDF8',
+                            800: '#0B132B',
+                            900: '#030508', /* Ice Black Base */
+                            card: '#080C14',
+                            border: 'rgba(0, 240, 255, 0.18)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-ice-900 text-ice-50 antialiased overflow-x-hidden selection:bg-ice-400 selection:text-black">
+
+    <canvas id="bg-glow-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div
+        class="fixed inset-0 bg-[radial-gradient(#00f0ff_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none z-0">
+    </div>
+
+    <!-- ================= HEADER REESTRUTURADO E PROFISSIONAL ================= -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 glass-header transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- LOGO & BRAND -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 rounded-xl bg-ice-400/10 border border-ice-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.2)] group-hover:border-ice-400 transition-all">
+                    <i data-lucide="cpu" class="w-5 h-5 text-ice-400"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-display font-black text-lg tracking-wider text-white uppercase group-hover:text-ice-400 transition-colors">
+                        NEX<span class="text-ice-400">TECH</span>
+                    </span>
+                    <span class="text-[9px] font-mono tracking-[0.2em] text-ice-300/60 uppercase">K-600 Edition</span>
+                </div>
+            </a>
+
+            <!-- NAVEGAÇÃO DESKTOP -->
+            <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest uppercase">
+                <a href="#" class="nav-link text-white/80 hover:text-ice-400 transition-colors py-1 relative">Início</a>
+                <a href="#tecnologia"
+                    class="nav-link text-white/80 hover:text-ice-400 transition-colors py-1 relative">Tecnologia</a>
+                <a href="#lucro" class="nav-link text-white/80 hover:text-ice-400 transition-colors py-1 relative">DRE &
+                    Lucro</a>
+
+
+            </nav>
+
+            <!-- BOTOES DE AÇÃO DA DIREITA -->
+            <div class="hidden md:flex items-center gap-4">
+                <button id="open-lab-header-btn"
+                    class="flex items-center gap-2 border border-ice-400/40 hover:border-ice-400 bg-ice-400/10 text-ice-400 hover:text-white px-4 py-2.5 rounded-full font-mono text-xs transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Cyber Lab</span>
+                </button>
+                <a href="#adquirir"
+                    class="bg-ice-400 hover:bg-white text-black font-display font-bold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full transition-all shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+                    Garantir Lote
+                </a>
+            </div>
+
+            <!-- BOTÃO MENU MOBILE (HAMBÚRGUER) -->
+            <button id="mobile-menu-toggle" class="md:hidden text-white hover:text-ice-400 transition-colors p-2">
+                <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+
+        <!-- PAINEL MENU MOBILE DOWNDROP -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-ice-dark/95 border-b border-ice-400/20 backdrop-blur-xl px-6 py-6 transition-all">
+            <nav class="flex flex-col gap-4 font-mono text-xs tracking-widest uppercase mb-6">
+                <a href="#hero"
+                    class="mobile-nav-link text-white/80 hover:text-ice-400 py-2 border-b border-white/5">Início</a>
+                <a href="#especificacoes"
+                    class="mobile-nav-link text-white/80 hover:text-ice-400 py-2 border-b border-white/5">Tecnologia</a>
+                <a href="#modelagem"
+                    class="mobile-nav-link text-white/80 hover:text-ice-400 py-2 border-b border-white/5">DRE &
+                    Lucro</a>
+                <a href="#nova-aba-1" class="mobile-nav-link text-ice-400 py-2 border-b border-white/5">[ Aba 1 ]</a>
+                <a href="#nova-aba-2" class="mobile-nav-link text-ice-400 py-2 border-b border-white/5">[ Aba 2 ]</a>
+            </nav>
+            <div class="flex flex-col gap-3">
+                <button id="open-lab-mobile-btn"
+                    class="w-full text-center border border-ice-400/40 bg-ice-400/10 text-ice-400 py-3 rounded-xl font-mono text-xs">
+                    Cyber Lab Interativo
+                </button>
+                <a href="#adquirir"
+                    class="w-full text-center bg-ice-400 text-black font-display font-bold text-xs tracking-wider uppercase py-3 rounded-xl">
+                    Garantir Lote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="vitrine" class="relative min-h-screen pt-28 pb-20 flex flex-col justify-center overflow-hidden z-10">
+
+        <div
+            class="absolute top-32 left-8 hidden xl:flex flex-col gap-2 font-mono text-[10px] text-ice-300/40 uppercase tracking-widest border-l-2 border-ice-400/30 pl-3">
+            <span>SYS_STATUS: ONLINE</span>
+            <span>CORE_MAGNETIC: ACTIVE</span>
+            <span>LATENCY: 0.125ms</span>
+            <span>BUILD: ABNT2_PRO</span>
+        </div>
+
+        <div
+            class="absolute top-32 right-8 hidden xl:flex flex-col items-end gap-2 font-mono text-[10px] text-ice-300/40 uppercase tracking-widest border-r-2 border-ice-400/30 pr-3">
+            <span>STARTUP LAB 2026</span>
+            <span>EDITAL VALIDATED</span>
+            <span>MARGEM: 44.0%</span>
+            <span>PRICE: R$ 499.00</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-20">
+            <div
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-ice-400/40 bg-ice-400/10 text-ice-400 text-xs font-mono tracking-widest uppercase mb-6 backdrop-blur-md shadow-[0_0_20px_rgba(0,240,255,0.15)]">
+                <span class="w-2 h-2 rounded-full bg-ice-400 animate-ping"></span> STARTUP LAB 2026 — EDITAL OFICIAL
+            </div>
+
+            <h1
+                class="font-display font-black text-5xl sm:text-7xl lg:text-9xl uppercase tracking-tighter leading-none mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white via-ice-100 to-ice-300/30">
+                K-600 MAGNETIC
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-ice-300/80 text-sm sm:text-base font-light leading-relaxed mb-8">
+                Com Engenharia de precisão para eSports. O <strong class="text-white">NEX TECH K-600</strong> funde
+                atuadores magnéticos <strong class="text-ice-400">Hall Effect de 0.1mm</strong> com construção premium
+                ABNT2, Teclado perfeito para gamers que desejam atuar no mercado <strong
+                    class="text-emerald-400">profissional dos games</strong>.
+            </p>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4 my-6">
+
+            <div class="keyboard-glow-effect"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+
+                <div class="lg:col-span-3 flex flex-col gap-4">
+                    <div
+                        class="glass-card p-5 rounded-2xl border border-ice-400/30 hover:border-ice-400 transition-all text-left shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono text-ice-400 uppercase tracking-widest">Atuação Hall
+                                Effect</span>
+                            <i data-lucide="zap" class="w-4 h-4 text-ice-400"></i>
+                        </div>
+                        <div class="font-display font-black text-3xl text-white">0.1 mm</div>
+                        <p class="text-[11px] text-ice-300/60 mt-1">Ajuste milimétrico customizável tecla por tecla.</p>
+                    </div>
+
+                    <div
+                        class="glass-card p-5 rounded-2xl border border-white/10 hover:border-ice-400 transition-all text-left">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-mono text-ice-300/60 uppercase tracking-widest">Rapid
+                                Trigger</span>
+                            <i data-lucide="gauge" class="w-4 h-4 text-ice-300/60"></i>
+                        </div>
+                        <div class="font-display font-bold text-xl text-white">Dinâmico</div>
+                        <p class="text-[11px] text-ice-300/60 mt-1">Reset instantâneo de tecla ao menor movimento.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative perspective-1000 py-6">
+                    <div class="relative z-10 transform-gpu transition-all duration-700 ease-out cursor-pointer hover:scale-[1.04]"
+                        id="hero-keyboard-card">
+                        <img src="619G1CQHViL.png" alt="NEX TECH K-600 Magnetic Keyboard"
+                            class="w-full h-auto object-contain filter drop-shadow-[0_25px_60px_rgba(0,240,255,0.3)] rounded-2xl">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 flex flex-col gap-4">
+                    <div
+                        class="glass-card p-5 rounded-2xl border border-ice-400/30 hover:border-ice-400 transition-all text-right shadow-[0_0_20px_rgba(0,240,255,0.05)]">
+                        <div class="flex items-center justify-between mb-2">
+                            <i data-lucide="activity" class="w-4 h-4 text-ice-400"></i>
+                            <span class="text-[10px] font-mono text-ice-400 uppercase tracking-widest">Polling
+                                Rate</span>
+                        </div>
+                        <div class="font-display font-black text-3xl text-white">8000 Hz</div>
+                        <p class="text-[11px] text-ice-300/60 mt-1">Taxa de resposta ultrarrápida de 0.125ms.</p>
+                    </div>
+
+                    <div
+                        class="glass-card p-5 rounded-2xl border border-white/10 hover:border-ice-400 transition-all text-right">
+                        <div class="flex items-center justify-between mb-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-ice-300/60"></i>
+                            <span
+                                class="text-[10px] font-mono text-ice-300/60 uppercase tracking-widest">Durabilidade</span>
+                        </div>
+                        <div class="font-display font-bold text-xl text-white">100M Cliques</div>
+                        <p class="text-[11px] text-ice-300/60 mt-1">Zero desgaste mecânico por atrito metálico.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 mt-10 z-20">
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-2xl bg-ice-card/80 border border-ice-400/30 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+                <div class="p-4 text-center border-r border-white/10 last:border-0">
+                    <div class="text-[10px] font-mono text-ice-300/60 uppercase tracking-widest">Layout Padrão</div>
+                    <div class="font-display font-bold text-2xl text-white mt-1">ABNT2 Nativo</div>
+                </div>
+                <div class="p-4 text-center border-r border-white/10 last:border-0">
+                    <div class="text-[10px] font-mono text-ice-300/60 uppercase tracking-widest">Material Keycaps</div>
+                    <div class="font-display font-bold text-2xl text-ice-400 mt-1">PBT Double-Shot</div>
+                </div>
+                <div class="p-4 text-center border-r border-white/10 last:border-0">
+                    <div class="text-[10px] font-mono text-ice-300/60 uppercase tracking-widest">Preço Sugerido</div>
+                    <div class="font-display font-bold text-2xl text-white mt-1">R$ 499,00</div>
+                </div>
+                <div class="p-4 text-center bg-emerald-950/20 rounded-xl border border-emerald-500/40">
+                    <div class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Lucro Real Auditado
+                    </div>
+                    <div class="font-display font-black text-2xl text-emerald-400 mt-1">44,0%</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="py-16 relative z-10 border-t border-b border-ice-400/20 bg-ice-card/60">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-start gap-4">
+                <div class="p-3 bg-ice-400/10 border border-ice-400/30 rounded-xl text-ice-400">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-white uppercase">Controlador Dual-Core MCU</h3>
+                    <p class="text-xs text-ice-300/60 mt-1 leading-relaxed">Processamento paralelo de sinais analógicos
+                        magnéticos sem degradação de FPS nos jogos.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 bg-ice-400/10 border border-ice-400/30 rounded-xl text-ice-400">
+                    <i data-lucide="sliders" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-white uppercase">Calibração Magnética Individual</h3>
+                    <p class="text-xs text-ice-300/60 mt-1 leading-relaxed">Cada switch passa por ajuste de fluxo
+                        magnético individualizado em fábrica.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-emerald-400 uppercase">Sustentabilidade Startup Lab
+                    </h3>
+                    <p class="text-xs text-ice-300/60 mt-1 leading-relaxed">Estrutura de custos otimizada com margem
+                        líquida real de R$ 219,00 por peça.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cadeia" class="py-32 relative z-10 bg-gradient-to-b from-ice-900 via-ice-card to-ice-900">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 text-ice-400 font-mono text-xs uppercase tracking-[0.3em] mb-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Requisito Obrigatorio 02
+                    </div>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white">Cadeia de Produção
+                        (R$)</h2>
+                </div>
+                <p
+                    class="text-ice-300/70 max-w-md text-xs font-mono uppercase tracking-wider border-l-2 border-ice-400/40 pl-4">
+                    Análise detalhada de insumos fabris e custo direto por unidade (COGS).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="glass-card-interactive p-8 rounded-2xl relative group">
+                    <div class="step-glow-corner"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="text-xs font-mono text-ice-400 uppercase tracking-widest bg-ice-400/10 px-2.5 py-1 rounded-md border border-ice-400/30">Etapa
+                            01</span>
+                        <i data-lucide="cpu"
+                            class="w-6 h-6 text-ice-300/40 group-hover:text-ice-400 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Switches Hall Effect</h3>
+                    <p class="text-xs text-ice-300/60 leading-relaxed mb-8">Sensores magnéticos de efeito hall e
+                        controlador MCU 32-bit de baixíssima latência.</p>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                        <span class="text-[10px] font-mono text-ice-300/50 uppercase">Custo Insumo</span>
+                        <span class="font-display font-black text-2xl text-ice-400">R$ 25,00</span>
+                    </div>
+                </div>
+
+                <div class="glass-card-interactive p-8 rounded-2xl relative group">
+                    <div class="step-glow-corner"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="text-xs font-mono text-ice-400 uppercase tracking-widest bg-ice-400/10 px-2.5 py-1 rounded-md border border-ice-400/30">Etapa
+                            02</span>
+                        <i data-lucide="type"
+                            class="w-6 h-6 text-ice-300/40 group-hover:text-ice-400 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Keycaps PBT Double-Shot</h3>
+                    <p class="text-xs text-ice-300/60 leading-relaxed mb-8">Injeção dupla em PBT de alta densidade com
+                        layout nacional ABNT2 com Ç.</p>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                        <span class="text-[10px] font-mono text-ice-300/50 uppercase">Custo Insumo</span>
+                        <span class="font-display font-black text-2xl text-ice-400">R$ 35,00</span>
+                    </div>
+                </div>
+
+                <div class="glass-card-interactive p-8 rounded-2xl relative group">
+                    <div class="step-glow-corner"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="text-xs font-mono text-ice-400 uppercase tracking-widest bg-ice-400/10 px-2.5 py-1 rounded-md border border-ice-400/30">Etapa
+                            03</span>
+                        <i data-lucide="layers"
+                            class="w-6 h-6 text-ice-300/40 group-hover:text-ice-400 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">PCB, Plate & Chassis</h3>
+                    <p class="text-xs text-ice-300/60 leading-relaxed mb-8">Placa PCB multicamadas, plate de alumínio
+                        usinado e revestimento de amortecimento acústico.</p>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                        <span class="text-[10px] font-mono text-ice-300/50 uppercase">Custo Insumo</span>
+                        <span class="font-display font-black text-2xl text-ice-400">R$ 50,00</span>
+                    </div>
+                </div>
+
+                <div class="glass-card-interactive p-8 rounded-2xl relative group">
+                    <div class="step-glow-corner"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="text-xs font-mono text-ice-400 uppercase tracking-widest bg-ice-400/10 px-2.5 py-1 rounded-md border border-ice-400/30">Etapa
+                            04</span>
+                        <i data-lucide="package-check"
+                            class="w-6 h-6 text-ice-300/40 group-hover:text-ice-400 transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Packaging & QC</h3>
+                    <p class="text-xs text-ice-300/60 leading-relaxed mb-8">Inspeção de calibração magnética individual,
+                        cabo USB-C e embalagem rígida comercial.</p>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-baseline">
+                        <span class="text-[10px] font-mono text-ice-300/50 uppercase">Custo Insumo</span>
+                        <span class="font-display font-black text-2xl text-ice-400">R$ 25,00</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+                class="mt-12 p-8 rounded-2xl border border-ice-400/50 bg-gradient-to-r from-ice-card via-ice-800/40 to-ice-card flex flex-col md:flex-row justify-between items-center gap-6 shadow-[0_0_50px_rgba(0,240,255,0.15)] relative overflow-hidden">
+                <div
+                    class="absolute -right-10 -bottom-10 w-48 h-48 bg-ice-400/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div class="flex items-center gap-6 relative z-10">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-ice-400/10 border border-ice-400/40 flex items-center justify-center text-ice-400 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                        <i data-lucide="calculator" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-xl text-white uppercase">Custo Direto Total do Produto
+                            (COGS)</h4>
+                        <p class="text-xs text-ice-300/60 mt-1">Soma direta de todas as etapas de insumos produtivos por
+                            unidade montada.</p>
+                    </div>
+                </div>
+                <div class="text-right relative z-10">
+                    <div class="text-xs font-mono text-ice-300/50 uppercase">Total Insumos Diretos</div>
+                    <div class="font-display font-black text-4xl text-ice-400">R$ 135,00</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="lucro" class="py-32 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <div
+                    class="inline-flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-[0.3em] mb-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> Requisito Obrigatorio 03
+                </div>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white">Distribuição de Lucro Real
+                </h2>
+                <p class="text-ice-300/70 text-xs font-mono uppercase tracking-wider mt-3">
+                    Demonstração da DRE e divisão percentual sobre o preço de venda de <strong class="text-white">R$
+                        499,00</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div
+                    class="lg:col-span-5 glass-card p-8 rounded-3xl border border-white/10 text-center relative shadow-[0_0_50px_rgba(0,0,0,0.6)]">
+                    <h3 class="font-display font-bold text-xs text-ice-300/60 uppercase tracking-widest mb-8">Composição
+                        Percentual da Receita</h3>
+
+                    <div class="relative w-72 h-72 mx-auto">
+                        <canvas id="profitChartCanvas"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span class="text-[10px] font-mono text-ice-300/50 uppercase">Ticket Final</span>
+                            <span class="font-display font-black text-2xl text-white">R$ 499</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mt-8 pt-6 border-t border-white/10 text-center">
+                        <div>
+                            <span
+                                class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500 mb-1 shadow-[0_0_8px_#3b82f6]"></span>
+                            <div class="text-[9px] font-mono text-ice-300/50 uppercase">% Custo Prod.</div>
+                            <div class="font-display font-bold text-sm text-white">27,0%</div>
+                        </div>
+                        <div>
+                            <span
+                                class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mb-1 shadow-[0_0_8px_#f59e0b]"></span>
+                            <div class="text-[9px] font-mono text-ice-300/50 uppercase">% Invisíveis</div>
+                            <div class="font-display font-bold text-sm text-white">29,0%</div>
+                        </div>
+                        <div>
+                            <span
+                                class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 mb-1 shadow-[0_0_8px_#34d399]"></span>
+                            <div class="text-[9px] font-mono text-ice-300/50 uppercase">% Lucro Real</div>
+                            <div class="font-display font-bold text-sm text-emerald-400">44,0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+
+                    <div
+                        class="glass-card p-6 rounded-2xl flex justify-between items-center border border-blue-500/30 hover:border-blue-400 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_12px_#3b82f6]"></div>
+                            <div>
+                                <div class="text-white font-semibold text-sm">% Custo do Produto (COGS)</div>
+                                <div class="text-xs text-ice-300/60">Soma dos insumos diretos da cadeia de produção.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-white text-lg">R$ 135,00</div>
+                            <div class="text-xs font-mono font-bold text-blue-400">27,0%</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="glass-card p-6 rounded-2xl flex justify-between items-center border border-amber-500/30 hover:border-amber-400 transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-4 h-4 rounded-full bg-amber-500 shadow-[0_0_12px_#f59e0b]"></div>
+                            <div>
+                                <div class="text-white font-semibold text-sm">% Custos Invisíveis Operacionais</div>
+                                <div class="text-xs text-ice-300/60">Impostos Simples (10%), Frete (6%), Mkt/CAC (10%),
+                                    Taxas (3%)</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-white text-lg">R$ 145,00</div>
+                            <div class="text-xs font-mono font-bold text-amber-400">29,0%</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-6 rounded-2xl bg-emerald-950/30 border border-emerald-500/60 flex justify-between items-center shadow-[0_0_35px_rgba(16,185,129,0.15)]">
+                        <div class="flex items-center gap-4">
+                            <div class="w-4 h-4 rounded-full bg-emerald-400 shadow-[0_0_14px_#34d399]"></div>
+                            <div>
+                                <div class="text-emerald-400 font-display font-bold text-sm uppercase tracking-wider">%
+                                    Margem Líquida Real (+40%)</div>
+                                <div class="text-emerald-200/70 text-xs mt-0.5">Lucro líquido livre retido no caixa por
+                                    unidade vendida</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-black text-emerald-400 text-3xl">R$ 219,00</div>
+                            <div class="text-xs font-mono font-bold text-emerald-300">44,0% REAL</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl glass-card border border-emerald-500/30 flex items-center gap-4 mt-6">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400 flex-shrink-0"></i>
+                        <p class="text-xs text-ice-300/70 leading-relaxed">
+                            <strong class="text-white">Validação do Edital:</strong> O produto atinge <strong
+                                class="text-emerald-400">44,0% de Lucro Real</strong>, cumprindo rigorosamente a meta de
+                            ultrapassar a exigência mínima de 40%.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="tecnologia" class="py-32 relative z-10 border-t border-white/5 bg-ice-card">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-ice-400 font-mono text-xs uppercase tracking-[0.3em]">05. Engenharia de
+                    Switches</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mt-2">Tecnologia Hotswap &
+                    Efeito Hall</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden group border border-white/10 hover:border-ice-400 transition-all">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="71LmAuIa9OL._AC_UF350,350_QL80_.jpg" alt="Hot-Swap Socket NEX TECH"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ice-card via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Soquetes Hotswap Nativos</h3>
+                        <p class="text-xs text-ice-300/60 leading-relaxed">Substituição simples de switches sem
+                            necessidade de solda. Compatível com os principais switches magnéticos do mercado.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden group border border-white/10 hover:border-ice-400 transition-all">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="images.jpg" alt="Magnético vs Mecânico"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ice-card via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Sem Atrito Mecânico</h3>
+                        <p class="text-xs text-ice-300/60 leading-relaxed">A leitura por efeito Hall elimina o contato
+                            metálico físico, erradicando a oxidação e o desgaste do componente.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden group border border-white/10 hover:border-ice-400 transition-all">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="k673rgb-m1.jpg" alt="Variação K673 RGB"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ice-card via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Knob Multifunção T6</h3>
+                        <p class="text-xs text-ice-300/60 leading-relaxed">Controle rotativo de alumínio para alteração
+                            instantânea do ponto de atuação, volume e modos de iluminação.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="comparativo" class="py-32 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-ice-400 font-mono text-xs uppercase tracking-[0.3em]">04. Benchmark</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mt-2">NEX TECH vs
+                    Concorrentes</h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 border border-white/10 overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10 font-mono text-xs uppercase text-ice-300/50">
+                            <th class="p-4">Especificação</th>
+                            <th class="p-4 text-ice-400 font-bold">NEX TECH K-600 Magnetic</th>
+                            <th class="p-4">Teclado Mecânico Padrão</th>
+                            <th class="p-4">Teclado de Membrana</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs font-medium divide-y divide-white/5">
+                        <tr>
+                            <td class="p-4 text-white font-semibold">Mecanismo de Atuação</td>
+                            <td class="p-4 text-ice-400 font-bold">Hall Effect Magnético</td>
+                            <td class="p-4 text-ice-300/60">Contato Metálico Físico</td>
+                            <td class="p-4 text-ice-300/60">Domo de Borracha</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 text-white font-semibold">Ponto de Registro</td>
+                            <td class="p-4 text-emerald-400 font-bold">Ajustável (0.1mm a 4.0mm)</td>
+                            <td class="p-4 text-ice-300/60">Fixo (2.0mm)</td>
+                            <td class="p-4 text-ice-300/60">Fixo (3.5mm)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 text-white font-semibold">Rapid Trigger Dynamic</td>
+                            <td class="p-4 text-emerald-400 font-bold">Sim (Resposta Ativa)</td>
+                            <td class="p-4 text-ice-300/60">Inexistente</td>
+                            <td class="p-4 text-ice-300/60">Inexistente</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 text-white font-semibold">Layout Brasil</td>
+                            <td class="p-4 text-ice-400 font-bold">ABNT2 Nativo com Ç</td>
+                            <td class="p-4 text-ice-300/60">Geralmente ANSI US</td>
+                            <td class="p-4 text-ice-300/60">ABNT2</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 text-white font-semibold">Margem Real de Lucro</td>
+                            <td class="p-4 text-emerald-400 font-bold">44,0% Auditado</td>
+                            <td class="p-4 text-ice-300/60">15,0% a 22,0%</td>
+                            <td class="p-4 text-ice-300/60">10,0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="adquirir"
+        class="py-32 relative z-10 border-t border-white/5 text-center bg-gradient-to-b from-ice-900 to-black">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="inline-flex items-center gap-2 text-ice-400 font-mono text-xs uppercase tracking-[0.3em] mb-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Requisito Obrigatorio 04
+            </div>
+            <h2 class="font-display font-black text-4xl sm:text-6xl text-white uppercase tracking-tight my-4">
+                Adquira o Lote Oficial
+            </h2>
+            <p class="text-ice-300/70 text-sm max-w-xl mx-auto mb-10">
+                Página oficial publicada e validada para o edital Startup Lab 2026.
+            </p>
+
+            <div
+                class="inline-flex flex-col items-center glass-card px-12 py-8 rounded-3xl border border-ice-400/40 mb-10 shadow-[0_0_50px_rgba(0,240,255,0.2)]">
+                <span class="text-xs font-mono text-ice-300/50 line-through">De R$ 699,00</span>
+                <span class="font-display font-black text-5xl text-white mt-1 mb-2">R$ 499,00</span>
+                <span class="text-xs font-mono text-emerald-400">Em até 10x de R$ 49,90 sem juros</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#adquirir"
+                    class="inline-block bg-ice-400 hover:bg-white text-black font-display font-bold text-xs tracking-widest uppercase px-10 py-5 rounded-full transition-all shadow-[0_0_30px_rgba(0,240,255,0.4)]">
+                    Finalizar Pedido
+                </a>
+                <a href="#lucro"
+                    class="inline-block glass-card border border-white/10 hover:border-ice-400 text-white font-display font-bold text-xs tracking-widest uppercase px-10 py-5 rounded-full transition-all">
+                    Relatório Financeiro
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-xs font-mono text-ice-300/50 bg-black z-10 relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="font-display font-bold text-white text-sm">NEX TECH © 2026</div>
+                <p class="mt-1">Startup Lab — Todos os requisitos validados.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#vitrine" class="hover:text-ice-400 transition-colors">Vitrine</a>
+                <a href="#cadeia" class="hover:text-ice-400 transition-colors">Cadeia</a>
+                <a href="#lucro" class="hover:text-ice-400 transition-colors">Lucro</a>
+                <a href="#comparativo" class="hover:text-ice-400 transition-colors">Benchmark</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

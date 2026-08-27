@@ -1,0 +1,190 @@
+/* ==========================================================================
+   NEX TECH — STYLESHEET (ICE PLATINUM & HUD CYBER DESIGN SYSTEM)
+   ========================================================================== */
+
+/* --- Variáveis de Paleta Fria (Ice / Cold Platinum) --- */
+:root {
+    --bg-dark: #030508;
+    --bg-card: rgba(8, 12, 20, 0.75);
+    --ice-cyan: #00F0FF;
+    --ice-cyan-glow: rgba(0, 240, 255, 0.4);
+    --ice-white: #F4F8FC;
+    --ice-border: rgba(0, 240, 255, 0.18);
+    --emerald-glow: rgba(16, 185, 129, 0.3);
+}
+
+/* --- Base & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg-dark);
+    color: var(--ice-white);
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar Customizada Cyber-Minimalista */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030508;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.25);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ice-cyan);
+    box-shadow: 0 0 12px var(--ice-cyan);
+}
+
+/* --- Componentes Glassmorphic --- */
+.glass-header {
+    background: rgba(3, 5, 8, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--ice-border);
+}
+
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--ice-border);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- EFEITO DE LUZ SAINDO DE TRÁS DO TECLADO (NEON BEHIND GLOW) --- */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.keyboard-glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 75%;
+    background: radial-gradient(circle,
+            rgba(0, 240, 255, 0.30) 0%,
+            rgba(56, 189, 248, 0.15) 45%,
+            rgba(3, 5, 8, 0) 75%);
+    filter: blur(70px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: pulseGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(0.95);
+        filter: blur(60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+        filter: blur(90px);
+    }
+}
+
+/* --- INTERATIVIDADE NAS ETAPAS DA CADEIA (HOVER HUD CHAMATIVO) --- */
+.glass-card-interactive {
+    background: rgba(8, 12, 20, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--ice-border);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.step-glow-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.glass-card-interactive:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(0, 240, 255, 0.7);
+    box-shadow: 0 20px 40px rgba(0, 240, 255, 0.18), 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.glass-card-interactive:hover .step-glow-corner {
+    opacity: 1;
+}
+
+/* --- REVELAÇÕES SUAVES DURANTE O SCROLL --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- TABELA DE BENCHMARK COM HOVER CIBERNÉTICO --- */
+table th,
+table td {
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+}
+
+table tbody tr {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+table tbody tr:hover {
+    background-color: rgba(0, 240, 255, 0.05);
+}
+
+/* --- AJUSTES DE RESPONSIVIDADE MOBILE --- */
+@media (max-width: 1024px) {
+    .keyboard-glow-effect {
+        width: 100%;
+        height: 65%;
+        filter: blur(50px);
+    }
+}
+
+@media (max-width: 768px) {
+    .glass-card-interactive:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* Efeito de underline animado nos links do Header */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--ice-cyan);
+    box-shadow: 0 0 8px var(--ice-cyan);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
